@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://script.google.com https://*.googleusercontent.com">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saa Print</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast"></div>
+
+<!-- पहली बार का सेटअप -->
+<section id="v-setup" class="view">
+  <div class="wiz">
+    <div class="brand"><img src="../build/icon.png" alt=""><div><b>Saa Print</b><small data-i="agentName"></small></div><button id="langBtn" class="link" type="button">English · অসমীয়া</button></div>
+    <ol class="steps"><li id="s1"><span>1</span><i data-i="stLogin"></i></li><li id="s2"><span>2</span><i data-i="stPrinter"></i></li><li id="s3"><span>3</span><i data-i="stCheck"></i></li></ol>
+
+    <div class="card" id="p-login">
+      <h2 data-i="loginTitle"></h2>
+      <p class="mut" id="revokedNote" style="display:none" data-i="revoked"></p>
+      <input id="lCode" placeholder="" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <input id="lPass" type="password" autocomplete="off">
+      <input id="lPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+      <button class="btn" id="lBtn" type="button"><span data-i="login"></span></button>
+      <div class="err" id="lErr"></div>
+    </div>
+
+    <div class="card" id="p-first" style="display:none">
+      <h2 data-i="firstTitle"></h2><p class="mut" data-i="firstInfo"></p>
+      <input id="fPass" type="password" autocomplete="off"><input id="fPass2" type="password" autocomplete="off">
+      <input id="fPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><input id="fPin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+      <p class="mut" data-i="pwRule"></p>
+      <button class="btn" id="fBtn" type="button"><span data-i="saveContinue"></span></button>
+      <div class="err" id="fErr"></div>
+    </div>
+
+    <div class="card" id="p-printer" style="display:none">
+      <h2 data-i="printerTitle"></h2><p class="mut" data-i="printerInfo"></p>
+      <div id="plist" class="plist"></div>
+      <div class="err" id="pErr"></div>
+      <div class="row"><button class="btn light" id="pRefresh" type="button"><span data-i="refresh"></span></button><button class="btn" id="pNext" type="button"><span data-i="next"></span></button></div>
+    </div>
+
+    <div class="card" id="p-check" style="display:none">
+      <h2 data-i="checkTitle"></h2>
+      <ul class="checks" id="clist"></ul>
+      <div class="row"><button class="btn light" id="cAgain" type="button"><span data-i="again"></span></button><button class="btn green" id="cDone" type="button" disabled><span data-i="openDash"></span></button></div>
+      <button class="link" id="cSkip" type="button" style="display:none" data-i="openAnyway"></button>
+    </div>
+  </div>
+</section>
+
+<!-- रोज़ का काम: ऊपर Agent की पट्टी, नीचे दुकानदार का dashboard -->
+<section id="v-app" class="view" style="display:none">
+  <div class="bar">
+    <span class="pill off" id="stPill"><i></i><span id="stTxt"></span></span>
+    <span class="info" id="stInfo"></span>
+    <span class="grow"></span>
+    <button class="btn small light" id="bUpdate" type="button" style="display:none"><span data-i="updateReady"></span></button>
+    <button class="btn small light" id="bTest" type="button"><span data-i="testPrint"></span></button>
+    <button class="btn small light" id="bPrinter" type="button"><span data-i="changePrinter"></span></button>
+    <button class="btn small light" id="bLog" type="button"><span data-i="openLog"></span></button>
+    <button class="btn small red" id="bOut" type="button"><span data-i="signOut"></span></button>
+  </div>
+  <div class="offnote" id="offNote" style="display:none" data-i="offNote"></div>
+  <iframe id="dash" title="Saa Print dashboard" allow="clipboard-write"></iframe>
+</section>
+
+<div class="ov" id="ovPrinter"><div class="box"><h3 data-i="printerTitle"></h3><div id="plist2" class="plist"></div><div class="row"><button class="btn light" id="p2Cancel" type="button"><span data-i="cancel"></span></button><button class="btn" id="p2Save" type="button"><span data-i="save"></span></button></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>
